@@ -21,6 +21,22 @@ This project is a **Flask backend + React/Vite frontend** for a **Document Manag
 
 ---
 
+## 📁 Layout
+
+```
+Rag_QnA_app/
+├── frontend/          React + Vite UI (own package.json and .gitignore)
+├── server/            Flask API (own requirements.txt and .gitignore)
+│   ├── app/           application package
+│   ├── server.py      local entry point (imports app)
+│   └── tests/
+├── Dockerfile         backend image; copies server/ to /app
+├── docker-compose.yml
+└── .gitignore         monorepo ignores (in addition to each app folder)
+```
+
+Python imports are rooted at `server/`. `server.py`, the tests, and the Docker image all use `from app import ...`. The frontend talks to the API through the Vite `/api` proxy (`frontend/vite.config.js`), which targets `http://localhost:4000` locally and `http://backend:4000` in Compose.
+
 ## 📌 Installation & Setup
 
 ### 1️⃣ Prerequisites
@@ -28,29 +44,48 @@ This project is a **Flask backend + React/Vite frontend** for a **Document Manag
 - PostgreSQL database
 
 ### 2️⃣ Setup Environment Variables
-Copy `.env.example` to `.env` and configure your values:
+Copy `server/.env.example` to `server/.env` and configure your values:
 ```env
 SECRET_KEY=your_secret_key_here
 JWT_SECRET_KEY=your_jwt_secret_key_here
 DB_ENCRYPTION_KEY=your_fernet_or_passphrase_key_here
-DATABASE_URL=postgresql://postgres:mypassword@db:5432/flaskdb
+DATABASE_URL=postgresql://postgres:mypassword@localhost:5432/flaskdb
 OPENAI_API_KEY=your_openai_api_key_here
 OPENAI_CHAT_MODEL=gpt-4o-mini
 CORS_ORIGINS=http://localhost:5173
 ```
+`server/.env` is loaded from the `server/` directory, so it is found whether you start the API from `server/` or from the repository root. Docker Compose overrides `DATABASE_URL` to `postgresql://postgres:mypassword@db:5432/flaskdb`.
 
 ### 3️⃣ Run with Docker Compose
+From the repository root:
 ```sh
 docker-compose up --build -d
 ```
 - **Frontend UI:** `http://localhost:5173`
 - **Backend API:** `http://localhost:4000`
 
-### 4️⃣ Run Frontend Locally
+The backend container mounts `./server` at `/app`. The frontend container mounts `./frontend`.
+
+### 4️⃣ Run the Backend Locally
+```sh
+cd server
+python -m pip install -r requirements.txt
+python server.py
+```
+The API listens on `http://localhost:4000`. From the repository root, `python server/server.py` is the same entry point.
+
+### 5️⃣ Run the Frontend Locally
 ```sh
 cd frontend
 npm install
 npm run dev
+```
+Open `http://localhost:5173`. Requests to `/api` are proxied to the backend.
+
+### 6️⃣ Run Backend Tests
+```sh
+cd server
+python -m unittest discover -s tests -v
 ```
 
 ---

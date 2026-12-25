@@ -1,0 +1,20 @@
+# Local backend artifacts. Safe to use this folder as its own project.
+
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+instance/
+migrations/
+uploads/
+logs/
+*.log
+
+.env

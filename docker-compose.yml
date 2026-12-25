@@ -19,11 +19,11 @@ services:
     ports:
       - "4000:4000"
     env_file:
-      - .env
+      - ./server/.env
     environment:
       DATABASE_URL: postgresql://postgres:mypassword@db:5432/flaskdb
     volumes:
-      - .:/app
+      - ./server:/app
 
   frontend:
     build: ./frontend

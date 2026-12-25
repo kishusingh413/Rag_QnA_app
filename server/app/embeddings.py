@@ -6,7 +6,7 @@ import numpy as np
 from dotenv import load_dotenv
 from flask import current_app
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 

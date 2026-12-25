@@ -1,10 +1,34 @@
+# Monorepo ignores. server/ and frontend/ each have their own .gitignore
+# so those folders still ignore local files when used on their own.
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Flask runtime data
 instance/
 migrations/
-.env
 uploads/
 logs/
-.venv/
-frontend/node_modules/
-frontend/dist/
+*.log
+
+# Secrets
+.env
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db

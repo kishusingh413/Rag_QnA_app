@@ -14,6 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app import create_app  # noqa: E402
+from app.config import Config  # noqa: E402
 from app.models import Document, Embedding, SessionDataSource, User, db  # noqa: E402
 from app.security import (  # noqa: E402
     decrypt_secret,
@@ -24,6 +25,9 @@ from app.security import (  # noqa: E402
 
 
 class RagAppTestCase(unittest.TestCase):
+    def test_upload_folder_is_anchored_to_server_directory(self):
+        self.assertEqual(Path(Config.UPLOAD_FOLDER), PROJECT_ROOT / "uploads")
+
     def setUp(self):
         self.tmpdir = tempfile.TemporaryDirectory()
         self.app_db_path = os.path.join(self.tmpdir.name, "app_test.db")
